@@ -2,13 +2,14 @@ import http from 'node:http';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {existsSync} from 'node:fs';
-import {mkdir,readFile,rename,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,rename,realpath,stat,writeFile} from 'node:fs/promises';
 import {assistantMessage,resolveMessageLanguage} from './localization.js';
 import {confirmationResponseLanguage,followupIntent,isContextualFollowup} from './language.js';
 import {azureTtsConfigured,synthesizeAzure} from './tts.js';
 import {acknowledgeAlert,advanceIncident,alertContextSummary,calculateSeverity} from '../shared/alerting.js';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
+const frontendDirectory=path.resolve(root,'../dist');
 const dataDirectory=path.resolve(process.env.DATA_DIR||root);
 const dataFile=path.join(dataDirectory,'demo-data.json');
 await mkdir(dataDirectory,{recursive:true});
@@ -98,6 +99,38 @@ function simulatorStep(){
 timer.unref();
 
 function response(body,status=200,headers={}){return {body,status,headers}}
+const staticMimeTypes={
+  '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8',
+  '.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml',
+  '.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.ico':'image/x-icon',
+  '.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf','.map':'application/json; charset=utf-8'
+};
+async function serveFrontend(pathname){
+  const indexFile=path.join(frontendDirectory,'index.html');
+  if(!existsSync(indexFile))return null;
+  let decoded;
+  try{decoded=decodeURIComponent(pathname)}catch{return response({detail:'Invalid path'},400)}
+  if(decoded.includes('\0')||decoded.includes('\\'))return response({detail:'Invalid path'},400);
+  const relativeRequest=decoded==='/'?'index.html':decoded.replace(/^\/+/, '');
+  const candidate=path.resolve(frontendDirectory,relativeRequest);
+  const relative=path.relative(frontendDirectory,candidate);
+  if(relative==='..'||relative.startsWith(`..${path.sep}`)||path.isAbsolute(relative))return response({detail:'Invalid path'},400);
+  let file=candidate;
+  try{if(!(await stat(file)).isFile())file=indexFile}catch(error){
+    if(error.code!=='ENOENT'&&error.code!=='ENOTDIR')throw error;
+    if(path.extname(decoded))return response({detail:'Not found'},404);
+    file=indexFile;
+  }
+  const [frontendRoot,canonicalFile]=await Promise.all([realpath(frontendDirectory),realpath(file)]);
+  const canonicalRelative=path.relative(frontendRoot,canonicalFile);
+  if(canonicalRelative==='..'||canonicalRelative.startsWith(`..${path.sep}`)||path.isAbsolute(canonicalRelative))return response({detail:'Invalid path'},400);
+  const contents=await readFile(canonicalFile);
+  const hashed=decoded.startsWith('/assets/')&&/-[A-Za-z0-9_-]{8,}\.[^/]+$/.test(path.basename(file));
+  return response(contents,200,{
+    'Content-Type':staticMimeTypes[path.extname(file).toLowerCase()]||'application/octet-stream',
+    'Cache-Control':hashed?'public, max-age=31536000, immutable':'no-cache'
+  });
+}
 function localizedAction(language){
   return language==='Hindi'?'माउंट, हवा के प्रवाह और करंट की जांच के लिए तकनीशियन से निरीक्षण कराएं।':
     language==='Kannada'?'ಮೌಂಟ್, ಗಾಳಿಯ ಹರಿವು ಮತ್ತು ಕರೆಂಟ್ ಪರಿಶೀಲಿಸಲು ತಂತ್ರಜ್ಞರಿಂದ ತಪಾಸಣೆ ಮಾಡಿಸಿ.':
@@ -206,6 +239,10 @@ async function route(req,url,body){
     state.tickets.unshift(ticket);state.audit.unshift({time:ticket.created_at,event:'Voice confirmed maintenance request',asset_id:ticket.asset_id,detail:ticket.issue});
     await persist();
     return response({id:ticket.id,response:assistantMessage(language,'ticket_success',{asset_id:ticket.asset_id}),response_language:language});
+  }
+  if(req.method==='GET'&&!url.pathname.startsWith('/api/')&&url.pathname!=='/api'&&!url.pathname.startsWith('/ws/')){
+    const frontend=await serveFrontend(url.pathname);
+    if(frontend)return frontend;
   }
   return response({detail:'Not found'},404);
 }

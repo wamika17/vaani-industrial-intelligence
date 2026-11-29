@@ -40,6 +40,14 @@ docker compose down
 
 Maintenance tickets and demo state are written to `/data/demo-data.json` in the named `vaani-data` volume. They persist across API restarts and container recreation. `docker compose down -v` deletes that Docker volume and its records; use it only when you intend to remove Docker demo data. Local development data in `server/demo-data.json` is separate and is not copied into the container image.
 
+## Deploy one Docker service on Render Free
+
+Render deployment is separate from the local Compose stack. Create a **Free Web Service** from the GitHub repository, choose the Docker runtime, set the Dockerfile path to `Dockerfile.render`, and use `/api/health` as the health check path. Render supplies `PORT` (default 10000); the Node service binds to `0.0.0.0`. Set `DATA_DIR=/tmp/vaani-data` (also the image default). No `.env` file or API key is required. Leave `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` unset unless using the optional Azure Speech integration; the Settings screen reports **Key not set** when it is unavailable, and browser speech remains available when supported. Render currently advertises its free Docker hosting without a credit card; check the account signup flow for current terms.
+
+The Render image builds the existing Vite frontend and serves it from the existing Node API. It does not replace or alter the two-container Docker Compose deployment.
+
+**Free-plan limitation:** Render spins down a Free Web Service after 15 minutes without inbound traffic; waking it can take about a minute. Its filesystem is ephemeral. VAANI writes JSON data under `/tmp/vaani-data` on Render, so tickets and demo state may reset after a restart, redeploy or spin-down. This deployment does not provide persistent ticket storage; do not rely on it for records that must survive restarts. The local Compose `vaani-data` named volume remains persistent on the Docker host. See [Render Free instance limitations](https://render.com/docs/free).
+
 ### Windows clean-machine setup
 
 Install Git and Docker Desktop with the Compose plugin. In PowerShell, clone the published repository, enter its folder, and start the stack:
@@ -80,10 +88,11 @@ Browser :8080 → Nginx frontend → Node API → named Docker volume (/data)
 ```
 
 - `src/`: React, TypeScript, responsive light UI, API client and speech adapter. Requests use same-origin `/api/...` paths. The frontend uses polling with the Node API and connects to `/ws/telemetry` only when a backend reports WebSocket transport.
-- `server/index.js`: default Docker backend and local Node demo API. It serves `/api/health`, assets, alerts, tickets, audit, assistant interpretation and confirmation, demo controls, and optional `/api/tts`. Telemetry uses polling; the Node API has no WebSocket route. JSON persistence defaults to `server/demo-data.json` locally and uses `DATA_DIR` when configured.
+- `server/index.js`: default Docker backend and local Node demo API. It serves `/api/health`, assets, alerts, tickets, audit, assistant interpretation and confirmation, demo controls, and optional `/api/tts`. When `dist/index.html` is present it also serves the built frontend and SPA fallback for the single-service Render image. Telemetry uses polling; the Node API has no WebSocket route. JSON persistence defaults to `server/demo-data.json` locally and uses `DATA_DIR` when configured.
 - `shared/alerting.js`: shared sensor severity rules, two-sample incident/escalation and recovery debounce, session alert deduplication helpers, and English/Hindi announcement templates.
 - `Dockerfile`: multi-stage Vite build and Nginx production image. `deploy/nginx.conf` serves the SPA and proxies API requests to the Compose `api` service.
 - `server/Dockerfile`: Node 22 Alpine API image, running as the non-root `node` user.
+- `Dockerfile.render`: separate multi-stage image that builds the frontend and runs it with the Node API as one non-root web service. It stores demo JSON in Render's ephemeral `/tmp/vaani-data` by default.
 - `backend/main.py`: retained FastAPI alternative with Pydantic request validation, SQLite tickets/audit and `/ws/telemetry`. The UI uses WebSockets only when this backend reports `transport: websocket`. FastAPI is not part of the default Docker Compose deployment and is not the backend tested for that deployment.
 - `shared/assistant-messages.json`: authored response templates.
 
