@@ -1,0 +1,12 @@
+export type AlertSeverity='NORMAL'|'ADVISORY'|'WARNING'|'CRITICAL';
+export type AlertRecord={id:number|string;asset_id:string;asset_name?:string;severity:AlertSeverity;time:string;title:string;explanation:string;action:string;acknowledged?:boolean;incident_id?:string;transition?:'new'|'escalation';measurements?:Record<string,number>};
+export function calculateSeverity(asset:{temperature?:number;vibration?:number;current?:number}):AlertSeverity;
+export function advanceIncident(incidents:Record<string,any>,asset:{id:string},severity:AlertSeverity,time?:string):{incidents:Record<string,any>;event:null|{type:'new'|'escalation';incident_id:string;previous_severity:AlertSeverity}};
+export function collectNewAlerts<T extends {id:number|string}>(alerts:T[],seenIds:Set<string>):T[];
+export function claimAlertIds<T extends {id:number|string}>(alerts:T[],claimedIds:Set<string>):T[];
+export function acknowledgeAlert<T extends {id:number|string;acknowledged?:boolean}>(alerts:T[],id:number|string):T|null;
+export function alertAnnouncement(alert:Pick<AlertRecord,'asset_id'|'severity'>,language?:string):string;
+export function notificationPermissionState(permission:string,enabled?:boolean,supported?:boolean):{canNotify:boolean;canRequest:boolean;blocked:boolean;disabled:boolean};
+export function browserNotificationContent(alert:AlertRecord):{title:string;body:string;tag:string};
+export function alertInspectionCommand(alert:AlertRecord,language?:string):string;
+export function alertContextSummary(context:Partial<AlertRecord>&{incident_id?:string},language?:string):string;

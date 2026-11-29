@@ -1,0 +1,9 @@
+{
+  "name": "vaani-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite --host 0.0.0.0", "build": "tsc --noEmit -p tsconfig.json && vite build", "preview": "vite preview --host 0.0.0.0", "api": "node server/index.js", "start": "node server/index.js", "test": "node --test" },
+  "dependencies": { "@vitejs/plugin-react": "latest", "vite": "latest", "typescript": "latest", "react": "latest", "react-dom": "latest", "lucide-react": "latest", "recharts": "latest" },
+  "devDependencies": { "@types/react": "latest", "@types/react-dom": "latest" }
+}

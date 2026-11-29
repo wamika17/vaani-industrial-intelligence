@@ -1,0 +1,112 @@
+{
+  "normal": {
+    "English": "{asset_id} is running well. Temperature is {temperature} °C, vibration is {vibration} mm/s, and current draw is {current} A. Continue routine checks during your normal shift.",
+    "Hindi": "{asset_id} ठीक चल रहा है। तापमान {temperature} °C, कंपन {vibration} mm/s और करंट {current} A है। सामान्य पारी में नियमित जांच जारी रखें।",
+    "Kannada": "{asset_id} ಸರಾಗವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ. ತಾಪಮಾನ {temperature} °C, ಕಂಪನ {vibration} mm/s ಮತ್ತು ಕರೆಂಟ್ {current} A ಇದೆ. ಸಾಮಾನ್ಯ ಪಾಳಿಯಲ್ಲಿ ನಿಯಮಿತ ತಪಾಸಣೆ ಮುಂದುವರಿಸಿ."
+  },
+  "attention": {
+    "English": "{asset_id} could use an inspection. Temperature is {temperature} °C, vibration is {vibration} mm/s, and current is {current} A. These readings are changing together. Arrange a safe check with a technician.",
+    "Hindi": "{asset_id} की जांच करना ठीक रहेगा। तापमान {temperature} °C, कंपन {vibration} mm/s और करंट {current} A है। रीडिंग में साथ बदलाव दिख रहा है। तकनीशियन के साथ सुरक्षित समय पर जांच तय करें।",
+    "Kannada": "{asset_id} ಪರಿಶೀಲಿಸುವುದು ಒಳ್ಳೆಯದು. ತಾಪಮಾನ {temperature} °C, ಕಂಪನ {vibration} mm/s ಮತ್ತು ಕರೆಂಟ್ {current} A ಇದೆ. ಅಳತೆಗಳಲ್ಲಿ ಒಟ್ಟಿಗೆ ಬದಲಾವಣೆ ಕಾಣುತ್ತಿದೆ. ತಂತ್ರಜ್ಞರೊಂದಿಗೆ ಸುರಕ್ಷಿತ ಸಮಯದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+  },
+  "inspection_confirm": {
+    "English": "I found {name}. Its temperature is {temperature} degrees Celsius and vibration is {vibration} millimetres per second. The readings are changing together. Shall I log an inspection request for the maintenance technician?",
+    "Hindi": "मुझे {name} मिल गई। इसका तापमान {temperature} डिग्री सेल्सियस और कंपन {vibration} मिलीमीटर प्रति सेकंड है। रीडिंग में साथ-साथ बदलाव दिख रहा है। क्या मैं रखरखाव तकनीशियन के लिए निरीक्षण अनुरोध दर्ज करूं?",
+    "Kannada": "{name} ಕಂಡುಹಿಡಿದಿದ್ದೇನೆ. ಇದರ ತಾಪಮಾನ {temperature} ಡಿಗ್ರಿ ಸೆಲ್ಸಿಯಸ್ ಮತ್ತು ಕಂಪನ {vibration} ಮಿಲಿಮೀಟರ್ ಪ್ರತಿ ಸೆಕೆಂಡ್ ಇದೆ. ಅಳತೆಗಳಲ್ಲಿ ಒಟ್ಟಿಗೆ ಬದಲಾವಣೆ ಕಾಣುತ್ತಿದೆ. ನಿರ್ವಹಣಾ ತಂತ್ರಜ್ಞರಿಗೆ ಪರಿಶೀಲನಾ ವಿನಂತಿಯನ್ನು ದಾಖಲಿಸಬೇಕೇ?"
+  },
+  "ticket_success": {
+    "English": "Your inspection request for {asset_id} is logged. Anil Mehta, the maintenance technician, has been notified in this demo.",
+    "Hindi": "{asset_id} के लिए निरीक्षण अनुरोध दर्ज हो गया है। इस डेमो में रखरखाव तकनीशियन अनिल मेहता को सूचना दी गई है।",
+    "Kannada": "{asset_id} ಗಾಗಿ ಪರಿಶೀಲನಾ ವಿನಂತಿ ದಾಖಲಾಗಿದೆ. ಈ ಡೆಮೋದಲ್ಲಿ ನಿರ್ವಹಣಾ ತಂತ್ರಜ್ಞ ಅನಿಲ್ ಮೆಹ್ತಾ ಅವರಿಗೆ ತಿಳಿಸಲಾಗಿದೆ."
+  },
+  "ticket_issue": {
+    "English": "Inspection requested for {name}",
+    "Hindi": "{name} का निरीक्षण अनुरोधित",
+    "Kannada": "{name} ಪರಿಶೀಲನೆಗೆ ವಿನಂತಿಸಲಾಗಿದೆ"
+  },
+  "inspection_action": {
+    "English": "Ask a technician to inspect the mount, airflow and current draw.",
+    "Hindi": "तकनीशियन से माउंट, हवा के प्रवाह और करंट की जांच कराएं।",
+    "Kannada": "ಮೌಂಟ್, ಗಾಳಿಯ ಹರಿವು ಮತ್ತು ಕರೆಂಟ್ ಪರಿಶೀಲಿಸಲು ತಂತ್ರಜ್ಞರಿಂದ ತಪಾಸಣೆ ಮಾಡಿಸಿ."
+  },
+  "clarify": {
+    "English": "Which machine do you mean? Please say its ID, such as MOTOR_014 or PUMP_006.",
+    "Hindi": "आप किस मशीन की बात कर रहे हैं? कृपया उसकी ID बताएं, जैसे MOTOR_014 या PUMP_006।",
+    "Kannada": "ನೀವು ಯಾವ ಯಂತ್ರದ ಬಗ್ಗೆ ಕೇಳುತ್ತಿದ್ದೀರಿ? ದಯವಿಟ್ಟು ಅದರ ID ಹೇಳಿ, ಉದಾಹರಣೆಗೆ MOTOR_014 ಅಥವಾ PUMP_006."
+  },
+  "help": {
+    "English": "I can check a machine's health and readings, explain a warning, or help arrange an inspection. Which machine should I look at?",
+    "Hindi": "मैं मशीन की स्थिति और रीडिंग देख सकती हूं, चेतावनी समझा सकती हूं या निरीक्षण तय करने में मदद कर सकती हूं। किस मशीन को देखूं?",
+    "Kannada": "ನಾನು ಯಂತ್ರದ ಸ್ಥಿತಿ ಮತ್ತು ಅಳತೆಗಳನ್ನು ಪರಿಶೀಲಿಸಬಹುದು, ಎಚ್ಚರಿಕೆಯನ್ನು ವಿವರಿಸಬಹುದು ಅಥವಾ ತಪಾಸಣೆ ಏರ್ಪಡಿಸಲು ಸಹಾಯ ಮಾಡಬಹುದು. ಯಾವ ಯಂತ್ರವನ್ನು ನೋಡಲಿ?"
+  },
+  "no_alerts": {
+    "English": "There are no new machine warnings right now.",
+    "Hindi": "अभी मशीनों की कोई नई चेतावनी नहीं है।",
+    "Kannada": "ಈಗ ಯಂತ್ರಗಳ ಬಗ್ಗೆ ಹೊಸ ಎಚ್ಚರಿಕೆಗಳಿಲ್ಲ."
+  },
+  "greeting": {
+    "English": "Hello. I can check machine readings, explain an alert, or help arrange an inspection. Which machine should I look at?",
+    "Hindi": "नमस्ते। मैं मशीन की रीडिंग देख सकती हूं, चेतावनी समझा सकती हूं या निरीक्षण तय करने में मदद कर सकती हूं। किस मशीन को देखूं?",
+    "Kannada": "ನಮಸ್ಕಾರ. ಯಂತ್ರದ ಅಳತೆಗಳನ್ನು ಪರಿಶೀಲಿಸಲು, ಎಚ್ಚರಿಕೆಯನ್ನು ವಿವರಿಸಲು ಅಥವಾ ತಪಾಸಣೆ ಏರ್ಪಡಿಸಲು ನಾನು ಸಹಾಯ ಮಾಡಬಹುದು. ಯಾವ ಯಂತ್ರವನ್ನು ನೋಡಲಿ?"
+  },
+  "temperature": {
+    "English": "{asset_id} temperature is {temperature} ?C. {status_text}",
+    "Hindi": "{asset_id} का तापमान {temperature} °C है। {status_text}",
+    "Kannada": "{asset_id} ತಾಪಮಾನ {temperature} °C ಇದೆ. {status_text}"
+  },
+  "vibration": {
+    "English": "{asset_id} vibration is {vibration} mm/s. {status_text}",
+    "Hindi": "{asset_id} का कंपन {vibration} mm/s है। {status_text}",
+    "Kannada": "{asset_id} ಕಂಪನ {vibration} mm/s ಇದೆ. {status_text}"
+  },
+  "current": {
+    "English": "{asset_id} current draw is {current} A. {status_text}",
+    "Hindi": "{asset_id} का करंट {current} A है। {status_text}",
+    "Kannada": "{asset_id} ಕರೆಂಟ್ {current} A ಇದೆ. {status_text}"
+  },
+  "voltage": {
+    "English": "{asset_id} voltage is {voltage} V. {status_text}",
+    "Hindi": "{asset_id} का वोल्टेज {voltage} V है। {status_text}",
+    "Kannada": "{asset_id} ವೋಲ್ಟೇಜ್ {voltage} V ಇದೆ. {status_text}"
+  },
+  "problem": {
+    "English": "{asset_id} is currently marked {status}. Temperature is {temperature} °C and vibration is {vibration} mm/s. {recommendation}",
+    "Hindi": "{asset_id} की वर्तमान स्थिति {status} है। तापमान {temperature} °C और कंपन {vibration} mm/s है। {recommendation}",
+    "Kannada": "{asset_id} ಪ್ರಸ್ತುತ {status} ಸ್ಥಿತಿಯಲ್ಲಿದೆ. ತಾಪಮಾನ {temperature} °C ಮತ್ತು ಕಂಪನ {vibration} mm/s ಇದೆ. {recommendation}"
+  },
+  "recommendation": {
+    "English": "For {asset_id}: {recommendation}",
+    "Hindi": "{asset_id} के लिए: {recommendation}",
+    "Kannada": "{asset_id} ಗಾಗಿ: {recommendation}"
+  },
+  "ambiguous": {
+    "English": "I could not identify the machine reliably. Please repeat its exact ID, such as MOTOR_014.",
+    "Hindi": "मैं मशीन की पहचान भरोसे से नहीं कर पाई। कृपया उसकी सही ID दोहराएं, जैसे MOTOR_014।",
+    "Kannada": "ಯಂತ್ರವನ್ನು ಖಚಿತವಾಗಿ ಗುರುತಿಸಲು ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಅದರ ನಿಖರ ID ಅನ್ನು ಮತ್ತೆ ಹೇಳಿ, ಉದಾಹರಣೆಗೆ MOTOR_014."
+  },
+  "follow_up": {
+    "English": "Would you like the temperature, vibration, current, or a maintenance recommendation for {asset_id}?",
+    "Hindi": "क्या आप {asset_id} का तापमान, कंपन, करंट या रखरखाव की सलाह जानना चाहते हैं?",
+    "Kannada": "{asset_id} ತಾಪಮಾನ, ಕಂಪನ, ಕರೆಂಟ್ ಅಥವಾ ನಿರ್ವಹಣಾ ಸಲಹೆ ಬೇಕೇ?"
+  },
+  "error": {
+    "English": "I could not complete that request. Please try again or describe the machine and action.",
+    "Hindi": "यह अनुरोध पूरा नहीं हो पाया। कृपया फिर से कोशिश करें या मशीन और काम बताएं।",
+    "Kannada": "ಆ ವಿನಂತಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಯಂತ್ರ ಮತ್ತು ಕೆಲಸವನ್ನು ತಿಳಿಸಿ."
+  },
+  "advisory": {
+    "English": "{asset_id} has an advisory. Please plan a check during a safe pause.",
+    "Hindi": "{asset_id} के लिए सलाह जारी हुई है। सुरक्षित विराम के दौरान जांच की योजना बनाएं।",
+    "Kannada": "{asset_id} ಬಗ್ಗೆ ಸಲಹೆ ಬಂದಿದೆ. ಸುರಕ್ಷಿತ ವಿರಾಮದ ವೇಳೆ ಪರಿಶೀಲನೆ ಯೋಜಿಸಿ."
+  },
+  "warning": {
+    "English": "{asset_id} needs attention soon. Ask a technician to inspect it before the next long run.",
+    "Hindi": "{asset_id} पर जल्द ध्यान देना चाहिए। अगली लंबी पारी से पहले तकनीशियन से जांच कराएं।",
+    "Kannada": "{asset_id}ಗೆ ಶೀಘ್ರ ಗಮನ ಬೇಕು. ಮುಂದಿನ ದೀರ್ಘ ಕಾರ್ಯಾಚರಣೆಗೆ ಮೊದಲು ತಂತ್ರಜ್ಞರಿಂದ ಪರಿಶೀಲಿಸಿ."
+  },
+  "critical": {
+    "English": "{asset_id} readings are critical. Stop it when safe and ask a technician to inspect it before restarting.",
+    "Hindi": "{asset_id} की रीडिंग गंभीर हैं। सुरक्षित हो तो इसे रोकें और दोबारा चालू करने से पहले तकनीशियन से जांच कराएं।",
+    "Kannada": "{asset_id} ಅಳತೆಗಳು ಗಂಭೀರವಾಗಿವೆ. ಸುರಕ್ಷಿತವಾದಾಗ ನಿಲ್ಲಿಸಿ, ಮತ್ತೆ ಚಾಲನೆ ಮಾಡುವ ಮೊದಲು ತಂತ್ರಜ್ಞರಿಂದ ಪರಿಶೀಲಿಸಿ."
+  }
+}
